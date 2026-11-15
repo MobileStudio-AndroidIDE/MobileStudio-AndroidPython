@@ -1,116 +1,125 @@
-# MobileStudio-AndroidPython
+# MobileStudio-AndroidPython #
 
-Android ARM64 (aarch64/arm64-v8a) Python 3.13 package ecosystem for MobileStudio.
+A Python 3.13 package ecosystem for Android ARM64 ("aarch64" / "arm64-v8a"), designed for MobileStudio.
 
-## Project Goal
+### Project Goal ###
 
-Build and distribute 50+ Python packages for Android ARM64, with pip-compatible installation via GitHub Releases. MobileStudio uses this repository as its package distribution source.
+Build and distribute 50+ Python packages for Android ARM64, supporting pip-compatible installation through GitHub Releases.
 
-## Architecture
+MobileStudio uses this repository as its official Python package distribution source.
 
-```
+### Architecture ###
+
 MobileStudio-AndroidPython/
 ├── recipes/              # Package build recipes (recipe.yaml + build.sh)
 ├── build/                # Cross-compilation helpers
-├── compatibility/        # Python version & package status metadata
-├── scripts/              # build-all, test-qemu, test-device, publish-release
-├── tools/                # android_bundle.py (app embedding)
-├── client/android/       # PyBridge.java (NDK bridge)
+├── compatibility/        # Python version and package compatibility metadata
+├── scripts/              # Build, test, and release automation scripts
+├── tools/                # android_bundle.py (Android app embedding)
+├── client/android/       # PyBridge.java (NDK integration bridge)
 ├── dist/                 # Built wheels (gitignored)
 ├── build-work/           # Build intermediates (gitignored)
 └── docs/
-```
 
-## Quick Start
+### Quick Start ###
 
-### Prerequisites
+**Prerequisites**
 
-- Android NDK r28+ (installed at `$HOME/Android/Sdk/ndk/28.2.13676358`)
-- Android SDK with cmdline-tools
-- Python 3.12+ on host (for build scripts)
-- GitHub CLI (`gh`) authenticated (for releases)
+- Android NDK r28 or later (installed at "$HOME/Android/Sdk/ndk/28.2.13676358")
+- Android SDK with Command-line Tools
+- Python 3.12 or later on the host machine (for build scripts)
+- GitHub CLI ("gh") authenticated with your GitHub account
 
-### Phase 1: Build Python 3.13 for Android ARM64
+**Phase 1: Build Python 3.13 for Android ARM64**
 
-```bash
 export ANDROID_HOME=$HOME/Android/Sdk
 bash build-android-python.sh
-```
 
-This cross-compiles CPython 3.13 for `aarch64-linux-android28` using NDK r28c.
-Output: `$HOME/AndroidPython/bin/python3.13` (ARM64 ELF binary).
+This cross-compiles CPython 3.13 for "aarch64-linux-android28" using Android NDK r28c.
 
-### Phase 2: Build Packages
+**Output:**
+"$HOME/AndroidPython/bin/python3.13" *(ARM64 ELF executable)*
 
-```bash
+**Phase 2: Build Packages**
+
 bash scripts/build-all.sh
-```
 
-Builds all recipes in `recipes/` and outputs wheels to `dist/`.
+Builds all package recipes in "recipes/" and places the resulting wheels in "dist/".
 
-### Phase 3: Test
+**Phase 3: Run Tests**
 
-**QEMU (user-mode emulation):**
-```bash
+QEMU (User-Mode Emulation):
+
 bash scripts/test-qemu.sh
-```
 
-**Real Android device:**
-```bash
+Physical Android Device:
+
 bash scripts/test-device.sh
-```
 
-### Phase 4: Publish
+**Phase 4: Publish a Release**
 
-```bash
 bash scripts/generate-checksums.sh
 bash scripts/publish-release.sh --tag v0.1.0
-```
 
-## Package Status
+Package Status
 
-See `compatibility/package-status.json` for the current build status of all 56 candidate packages.
+See ""compatibility/package-status.json"" (compatibility/package-status.json) for the build and compatibility status of all 56 candidate packages.
 
-| Category | Count |
-|----------|-------|
-| Pure Python | 31 |
-| Native (C/C++ extension) | 25 |
-| Unsupported | 3 (uvloop, numba, torch) |
+Category| Count
+Pure Python Packages| 31
+Native Extension Packages (C/C++)| 25
+Unsupported Packages| 3 (uvloop, numba, torch)
 
-## pip wheel index (Android ARM64 · CPython 3.13)
+pip Package Index
 
-**실제 설치는 pip 인덱스로 합니다.** 자세한 내용은 [`docs/PIP_INDEX.md`](docs/PIP_INDEX.md).
+Platform: Android ARM64 · CPython 3.13
 
-```bash
+Packages are installed directly through pip using the custom package index.
+
+For detailed instructions, see ""docs/PIP_INDEX.md"" (docs/PIP_INDEX.md).
+
 $PY/bin/python3.13 -m pip install \
   --cert "$PY/lib/python3.13/site-packages/certifi/cacert.pem" \
   --index-url https://raw.githubusercontent.com/MobileStudio-AndroidIDE/MobileStudio-AndroidPython/main/simple/ \
   numpy pandas matplotlib
-```
 
-- 100+ wheel이 GitHub Release `android-arm64-py313-v1`에 업로드되어 있습니다.
-- 소스: PyPI 순수 wheel / Chaquopy 재태깅(android_24→28) / NDK r28 직접 빌드 /
-  Rust(maturin) 빌드.
-- `simple/`은 PEP 503 simple index이며 `wheelhouse/MANIFEST.json`에 SHA-256이 기록됩니다.
+Package Distribution
 
-## Embedding in Android Apps
+- 100+ prebuilt wheels are available through the GitHub Release "android-arm64-py313-v1".
+- Supported package sources and build methods:
+  - Pure Python wheels from PyPI
+  - Chaquopy wheel retagging ("android_24" → "android_28")
+  - Native compilation using Android NDK r28
+  - Rust-based builds using Maturin
+- The "simple/" directory provides a PEP 503-compliant package index.
+- SHA-256 checksums for distributed packages are recorded in "wheelhouse/MANIFEST.json".
 
-See `docs/android_embed.md` for bundling the Python runtime into an APK via `jniLibs` + `assets/python/` and the `PyBridge.java` NDJSON bridge.
+Embedding Python in Android Applications
 
-## License
+See ""docs/android_embed.md"" (docs/android_embed.md) for instructions on bundling the Python runtime into an APK.
 
-Apache-2.0. See `LICENSE`. Individual package licenses are their own responsibility.
+The embedding architecture uses:
 
-## Release Index
+- "jniLibs/" for native libraries
+- "assets/python/" for Python runtime files
+- "PyBridge.java" for communication through an NDJSON-based bridge
 
-Published wheels are available via GitHub Releases with SHA-256 checksums:
+**License**
 
-```
+This project is licensed under the Apache License 2.0.
+
+See ""LICENSE"" (LICENSE) for details.
+
+Individual Python packages retain their respective licenses. Users and distributors are responsible for complying with each package's licensing requirements.
+
+Release Index
+
+Prebuilt wheels are distributed through GitHub Releases with SHA-256 checksums.
+
 releases/
 ├── v0.1.0/
 │   ├── index.json
 │   ├── checksums.sha256
 │   └── wheels/
-```
 
-MobileStudio's installer reads `index.json` for version/ABI compatibility metadata before downloading.
+MobileStudio's package installer reads "index.json" to verify package versions and Android ABI compatibility before downloading packages.

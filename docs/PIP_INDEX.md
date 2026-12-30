@@ -1,4 +1,17 @@
-# MobileStudio Android pip index (Android ARM64 · CPython 3.13)
+# MobileStudio Android pip index (Android ARM64 · CPython 3.11–3.15)
+
+이 인덱스는 이제 **여러 CPython 버전**을 함께 서빙합니다:
+
+| CPython | 네이티브 휠 (cpXY-android_28_arm64_v8a) | GitHub Release |
+|---|---|---|
+| 3.11 | numpy/pandas/pillow/matplotlib/cryptography/lxml/pyyaml/psutil/regex/lz4/zstandard/cffi/pycocotools/aiohttp/markupsafe/contourpy/kiwisolver/multidict/frozenlist/yarl (Chaquopy 미러) | `android-arm64-py311-v1` |
+| 3.12 | 위와 동일 세트 (Chaquopy 미러) | `android-arm64-py312-v1` |
+| 3.13 | Chaquopy 미러 + 자체 NDK/Rust 빌드(numpy 2.5/scipy/sklearn/h5py/numba/onnx/onnxruntime/tflite/sentencepiece/ml-dtypes/orjson/msgpack/uvloop/pydantic-core/propcache/rpds-py/safetensors/tokenizers) | `android-arm64-py313-v1` |
+| 3.14 / 3.15 | 네이티브 휠 없음 (업스트림 소스 없음 — recipes/ 빌드로 발행 가능) | — |
+
+- 순수 Python 휠(py3-none-any)은 버전 무관 — 모든 버전에서 동일 파일 사용.
+- pip는 휠 태그(cpXY-android_28_arm64_v8a)로 자동 필터링하므로 **하나의 통합 인덱스**를 모든 버전이 공유합니다.
+- 3.14/3.15에서 네이티브 패키지가 필요하면 `recipes/` + `build-all.sh`로 해당 버전용 빌드를 추가해야 합니다.
 
 이 저장소는 MobileStudio의 Android ARM64 CPython 3.13 런타임용 pip wheel 인덱스를
 제공합니다. 기기에서 pip가 GitHub Release에서 wheel을 자동으로 내려받습니다.
